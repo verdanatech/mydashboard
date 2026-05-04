@@ -24,26 +24,28 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Mydashboard\Menu;
+use GlpiPlugin\Mydashboard\StockWidget;
 
 Session::checkLoginUser();
 
-Html::header(PluginMydashboardMenu::getTypeName(2), '', "tools", "pluginmydashboardmenu",'pluginmydashboardstockwidget');
+Html::header(Menu::getTypeName(2), '', "tools", Menu::class,'pluginmydashboardstockwidget');
 
 if (Plugin::isPluginActive("mydashboard")) {
 
-   $config = new PluginMydashboardStockWidget();
+   $config = new StockWidget();
    $config->checkGlobal(READ);
 
    if ($config->canView()) {
 
-      Search::show("PluginMydashboardStockWidget");
+      Search::show(StockWidget::class);
 
    } else {
-      Html::displayRightError();
+       throw new AccessDeniedHttpException();
    }
 } else {
-   Html::displayRightError();
+    throw new AccessDeniedHttpException();
 }
 
 Html::footer();

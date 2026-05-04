@@ -24,18 +24,20 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Mydashboard\Menu;
+use GlpiPlugin\Servicecatalog\Main;
 
 Session::checkLoginUser();
 
 if (Session::getCurrentInterface() == 'central') {
-   Html::header(PluginMydashboardMenu::getTypeName(1), '', "tools", "pluginmydashboardmenu");
+   Html::header(Menu::getTypeName(1), '', "tools", Menu::class);
 } else {
 
    if (Plugin::isPluginActive('servicecatalog')) {
-      PluginServicecatalogMain::showDefaultHeaderHelpdesk(PluginMydashboardMenu::getTypeName(1));
+      Main::showDefaultHeaderHelpdesk(Menu::getTypeName(1));
    } else {
-      Html::helpHeader(PluginMydashboardMenu::getTypeName(1));
+      Html::helpHeader(Menu::getTypeName(1));
    }
 }
 
@@ -47,33 +49,25 @@ if (isset($_POST["predefined_grid"])) {
 };
 
 if (Session::haveRightsOr("plugin_mydashboard", [READ, UPDATE])) {
-   if (isset($_POST["add_ticket"])) {
+    $profile         = (isset($_SESSION['glpiactiveprofile']['id'])) ? $_SESSION['glpiactiveprofile']['id'] : -1;
+    $predefined_grid = 0;
 
-      Ticket::showFormHelpdesk(Session::getLoginUserID(), $_POST["tickettemplates_id"]);
-
-   } else {
-
-      $profile         = (isset($_SESSION['glpiactiveprofile']['id'])) ? $_SESSION['glpiactiveprofile']['id'] : -1;
-      $predefined_grid = 0;
-
-      if (isset($_POST["profiles_id"])) {
-         $profile = $_POST["profiles_id"];
-      }
-      if (isset($_POST["predefined_grid"])) {
-         $predefined_grid = $_POST["predefined_grid"];
-      }
-      $dashboard = new PluginMydashboardMenu();
-      $dashboard->loadDashboard($profile, $predefined_grid);
-
-   }
+    if (isset($_POST["profiles_id"])) {
+        $profile = $_POST["profiles_id"];
+    }
+    if (isset($_POST["predefined_grid"])) {
+        $predefined_grid = $_POST["predefined_grid"];
+    }
+    $dashboard = new Menu();
+    $dashboard->loadDashboard($profile, $predefined_grid);
 } else {
-   Html::displayRightError();
+    throw new AccessDeniedHttpException();
 }
 
 if (Session::getCurrentInterface() != 'central'
     && Plugin::isPluginActive('servicecatalog')) {
 
-   PluginServicecatalogMain::showNavBarFooter('mydashboard');
+   Main::showNavBarFooter('mydashboard');
 }
 
 if (Session::getCurrentInterface() == 'central') {

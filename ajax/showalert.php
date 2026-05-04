@@ -25,17 +25,18 @@
  */
 
 
-include('../../../inc/includes.php');
+use Glpi\Exception\Http\NotFoundHttpException;
+use GlpiPlugin\Mydashboard\Alert;
 
 header("Content-Type: text/html; charset=UTF-8");
 Html::header_nocache();
 
-Session::checkLoginUser();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
 if (!isset($_GET['id'])) {
-   exit();
+    throw new NotFoundHttpException();
 }
 
-PluginMydashboardAlert::displayTickerDescription($_GET['id']);
+Alert::displayTickerDescription($_GET['id']);
 
 

@@ -24,11 +24,12 @@
  --------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Mydashboard\Widgetlist;
+
 $AJAX_INCLUDE = 1;
-include ('../../../inc/includes.php');
 header("Content-Type: text/html; charset=UTF-8");
 Html::header_nocache();
 
-Session::checkLoginUser();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
-echo PluginMydashboardWidgetlist::fuzzySearch($_REQUEST['action']);
+echo Widgetlist::fuzzySearch($_REQUEST['action']);

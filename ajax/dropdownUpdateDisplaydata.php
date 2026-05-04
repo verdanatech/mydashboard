@@ -24,13 +24,14 @@
  --------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Mydashboard\Criterias\Year;
+
 if (strpos($_SERVER['PHP_SELF'], "dropdownUpdateDisplaydata.php")) {
-   include("../../../inc/includes.php");
    header("Content-Type: text/html; charset=UTF-8");
    Html::header_nocache();
 }
 
-Session::checkCentralAccess();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
 // Make a select box
 if (isset($_POST["value"])) {
@@ -40,7 +41,6 @@ if (isset($_POST["value"])) {
 
       $form .= "<span id='display_data_crit$rand' name= 'display_data_crit$rand' class='md-widgetcrit'>";
       $form .= "<span class='md-widgetcrit'>";
-      $form .= "</br></br>";
       $form .= __('Start month', 'mydashboard');
       $form .= "&nbsp;";
       $options = [];
@@ -115,7 +115,7 @@ if (isset($_POST["value"])) {
       }
       $form .= __('Year', 'mydashboard');
       $form .= "&nbsp;";
-      $form .= PluginMydashboardHelper::YearDropdown($annee_courante);
+      $form .= Year::YearDropdown($annee_courante);
 
 
    } else if ($_POST['value'] == 'BEGIN_END') {

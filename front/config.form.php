@@ -1,4 +1,5 @@
 <?php
+
 /*
  -------------------------------------------------------------------------
  MyDashboard plugin for GLPI
@@ -24,42 +25,41 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Mydashboard\Config;
+use GlpiPlugin\Mydashboard\Menu;
+use GlpiPlugin\Mydashboard\StockTicket;
+use GlpiPlugin\Mydashboard\StockTicketIndicator;
 
 Session::checkLoginUser();
 
-Html::header(PluginMydashboardMenu::getTypeName(2), '', "tools", "pluginmydashboardmenu",'PluginMydashboardConfig');
+Html::header(Menu::getTypeName(2), '', "tools", Menu::class);
 
 if (!isset($_GET["id"])) {
-   $_GET["id"] = "1";
+    $_GET["id"] = "1";
 }
 if (Plugin::isPluginActive("mydashboard")) {
-
-   $config = new PluginMydashboardConfig();
+    $config = new Config();
 
     if (isset($_POST["reconstructBacklog"])) {
         ini_set("max_execution_time", "0");
         ini_set("memory_limit", "-1");
-        fillTableMydashboardStocktickets();
-        fillTableMydashboardStockticketsGroup();
+        StockTicket::fillTableMydashboardStocktickets();
+        StockTicket::fillTableMydashboardStockticketsGroup();
         Html::back();
-
-    } else if (isset($_POST["reconstructIndicators"])) {
+    } elseif (isset($_POST["reconstructIndicators"])) {
         ini_set("max_execution_time", "0");
         ini_set("memory_limit", "-1");
-        $record = new PluginMydashboardStockTicketIndicator();
+        $record = new StockTicketIndicator();
         $record->cronMydashboardInfotelUpdateStockTicketIndicator("all");
         Html::back();
+    } elseif (isset($_POST['update'])) {
+        $config->update($_POST);
+    }
 
-    } else if (isset($_POST['update'])) {
-
-      $config->update($_POST);
-   }
-
-   $config->display($_GET);
-
+    $config->display($_GET);
 } else {
-   Html::displayRightError();
+    throw new AccessDeniedHttpException();
 }
 
 Html::footer();

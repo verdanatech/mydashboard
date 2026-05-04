@@ -24,9 +24,11 @@
  --------------------------------------------------------------------------
  */
 
-include ('../../../inc/includes.php');
+use GlpiPlugin\Mydashboard\Customswidget;
 
-$customsWidget = new PluginMydashboardCustomswidget();
+Session::checkRight("plugin_mydashboard_config", UPDATE);
+
+$customsWidget = new Customswidget();
 
 if(isset($_POST['update'])){
    //decode html marks

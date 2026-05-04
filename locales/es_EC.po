@@ -1,0 +1,937 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MyDashboard Development Team
+# This file is distributed under the same license as the GLPI - MyDashboard plugin package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Soporte Infraestructura Standby, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: GLPI - MyDashboard plugin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-15 12:35+0000\n"
+"PO-Revision-Date: 2020-11-02 16:12+0000\n"
+"Last-Translator: Soporte Infraestructura Standby, 2023\n"
+"Language-Team: Spanish (Ecuador) (https://app.transifex.com/infotelGLPI/teams/65490/es_EC/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_EC\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: hook.php:214 src/Alert.php:147 src/Alert.php:2708 src/Config.php:345
+#: src/Itilalert.php:126
+msgid "Network alert"
+msgid_plural "Network alerts"
+msgstr[0] "Alerta de red"
+msgstr[1] "Alertas de red"
+msgstr[2] "Alertas de red"
+
+#: hook.php:215 src/Alert.php:150 src/Alert.php:2572 src/Alert.php:2709
+#: src/Config.php:346 src/Itilalert.php:127
+msgid "Scheduled maintenance"
+msgid_plural "Scheduled maintenances"
+msgstr[0] "Mantenimiento programado"
+msgstr[1] "Mantenimientos programados"
+msgstr[2] "Mantenimientos programados"
+
+#: hook.php:216 src/Alert.php:153 src/Alert.php:2573 src/Alert.php:2710
+#: src/Config.php:347 src/Itilalert.php:128
+msgid "Information"
+msgid_plural "Informations"
+msgstr[0] "Información"
+msgstr[1] "Información"
+msgstr[2] "Información"
+
+#: hook.php:318 hook.php:319
+msgid "Incidents"
+msgstr "Incidentes"
+
+#: hook.php:327 hook.php:328
+msgid "Requests"
+msgstr "Solicitudes"
+
+#: setup.php:193 ajax/loadscripts.php:39 ajax/loadscripts.php:62
+#: src/Config.php:62 src/Menu.php:99 src/Preference.php:80
+msgid "My Dashboard"
+msgstr "Mi Panel"
+
+#: ajax/clearGrid.php:41
+msgid "Grid cleared"
+msgstr "Cuadrícula borrada"
+
+#: ajax/dropdownMonth.php:42 src/Helper.php:1099 src/Helper.php:1446
+#: src/Helper.php:1649 src/Helper.php:1683 src/Helper.php:1708
+msgid "Month"
+msgstr "Mes"
+
+#: ajax/dropdownUpdateDisplaydata.php:45 src/Helper.php:1770
+msgid "Start month"
+msgstr "Mes de inicio"
+
+#: ajax/dropdownUpdateDisplaydata.php:59 src/Helper.php:1784
+msgid "Start year"
+msgstr "Año de inicio"
+
+#: ajax/dropdownUpdateDisplaydata.php:77 src/Helper.php:1802
+msgid "End month"
+msgstr "Mes final"
+
+#: ajax/dropdownUpdateDisplaydata.php:91 src/Helper.php:1816
+msgid "End year"
+msgstr "Fin de año"
+
+#: ajax/dropdownUpdateDisplaydata.php:117 src/Helper.php:1039
+#: src/Helper.php:1419 src/Helper.php:1841 src/Helper.php:1923
+msgid "Year"
+msgstr "Año"
+
+#: ajax/loadscripts.php:44
+msgid "Go to mydashboard actions"
+msgstr "Ir a las acciones de mydashboard"
+
+#: ajax/loadscripts.php:49
+msgid "Edit mode is enabled, please close it for better performance"
+msgstr ""
+"El modo de edición está activado, por favor ciérralo para un mejor "
+"rendimiento"
+
+#: front/config.php:45
+msgid "Please activate the plugin"
+msgstr "Por favor, active el complemento"
+
+#: src/Alert.php:81
+msgid "Alert Dashboard"
+msgid_plural "Alerts Dashboard"
+msgstr[0] "Panel de Alerta"
+msgstr[1] "Panel de Alertas"
+msgstr[2] "Panel de Alertas"
+
+#: src/Alert.php:149
+msgid "See network alert block"
+msgstr "Ver bloque de alertas de red"
+
+#: src/Alert.php:152
+msgid "See scheduled maintenances information block"
+msgstr "Ver bloque de información de mantenimientos programados"
+
+#: src/Alert.php:155
+msgid "See informations block"
+msgstr "Ver bloque de información"
+
+#: src/Alert.php:156 src/Alert.php:381
+msgid "GLPI Status"
+msgstr "Estado GLPI"
+
+#: src/Alert.php:158 src/Alert.php:382
+msgid "Check if GLPI have no problem"
+msgstr "Compruebe si GLPI no tiene problemas"
+
+#: src/Alert.php:159
+msgid "Automatic actions in error"
+msgstr "Acciones automáticas en error"
+
+#: src/Alert.php:161
+msgid "Display automatic actions in error"
+msgstr "Mostrar acciones automáticas en error"
+
+#: src/Alert.php:162
+msgid "Not imported mails in collectors"
+msgstr "Correos no importados en recopiladores"
+
+#: src/Alert.php:164
+msgid "Display of mails which are not imported"
+msgstr "Visualización de correos no importados"
+
+#: src/Alert.php:168
+msgid "Inventory stock alerts"
+msgstr "Alertas de stock de inventario"
+
+#: src/Alert.php:170
+msgid "Display alerts for inventory stocks"
+msgstr "Mostrar alertas de stock de inventario"
+
+#: src/Alert.php:171 src/Widget.php:863
+msgid "Your equipments"
+msgstr "Sus equipos"
+
+#: src/Alert.php:173
+msgid "Display your equipments"
+msgstr "Muestre sus equipos"
+
+#: src/Alert.php:177 src/Alert.php:1307
+msgid "Incidents alerts"
+msgstr "Alertas de Incidentes"
+
+#: src/Alert.php:179 src/Alert.php:1308
+msgid "Display alerts for incidents and problems"
+msgstr "Mostrar alertas de incidencias y problemas"
+
+#: src/Alert.php:180 src/Alert.php:1792
+msgid "SLA Incidents alerts"
+msgstr "SLA alertas de Incidentes"
+
+#: src/Alert.php:182 src/Alert.php:1793
+msgid "Display alerts for SLA of Incidents tickets"
+msgstr "Mostrar alertas para SLA de Incidentes de Casos"
+
+#: src/Alert.php:183
+msgid "User ticket alerts"
+msgstr "Alertas de Casos de Usuario"
+
+#: src/Alert.php:185
+msgid "Display tickets where last modification is a user action"
+msgstr ""
+"Mostrar Casos en los que la última modificación es una acción del usuario"
+
+#: src/Alert.php:186 src/Alert.php:1795
+msgid "SLA Requests alerts"
+msgstr "Alertas de solicitudes de SLA"
+
+#: src/Alert.php:188 src/Alert.php:1796
+msgid "Display alerts for SLA of Requests tickets"
+msgstr "Mostrar alertas para SLA de Solicitudes de Casos"
+
+#: src/Alert.php:189 src/Alert.php:1310
+msgid "Requests alerts"
+msgstr "Alertas de Solicitudes"
+
+#: src/Alert.php:191 src/Alert.php:1311
+msgid "Display alerts for requests"
+msgstr "Mostrar alertas de solicitudes"
+
+#: src/Alert.php:192
+msgid "Number of opened tickets by group and by status"
+msgstr "Número de casos abiertos por grupo y estado"
+
+#: src/Alert.php:195 src/Alert.php:3514 src/Alert.php:3535
+msgid "Global indicators"
+msgstr "Indicadores Globales"
+
+#: src/Alert.php:198 src/Alert.php:3514
+msgid "Global indicators by week"
+msgstr "Indicadores Globales por semana"
+
+#: src/Alert.php:409
+msgid "ID and priority"
+msgstr "ID y prioridad"
+
+#: src/Alert.php:515
+msgid "New document"
+msgstr "Nuevo documento"
+
+#: src/Alert.php:817
+msgid "No alerts are setup"
+msgstr "No se han configurado alertas"
+
+#: src/Alert.php:1085 src/Alert.php:1094
+msgid "New incidents"
+msgstr "Nuevos incidentes"
+
+#: src/Alert.php:1087 src/Alert.php:1096
+msgid "New requests"
+msgstr "Nuevas solicitudes"
+
+#: src/Alert.php:1154 src/Alert.php:1164
+msgid "Opened incidents without assigned technicians"
+msgstr "Incidentes abiertos sin técnicos asignados"
+
+#: src/Alert.php:1156 src/Alert.php:1166
+msgid "Opened requests without assigned technicians"
+msgstr "Solicitudes abiertas sin técnicos asignados"
+
+#: src/Alert.php:1224 src/Alert.php:1232
+msgid "Incidents with very high or major priority"
+msgstr "Incidentes con prioridad muy alta o mayor"
+
+#: src/Alert.php:1226 src/Alert.php:1234
+msgid "Requests with very high or major priority"
+msgstr "Solicitudes con prioridad muy alta o mayor"
+
+#: src/Alert.php:1269 src/Alert.php:1273
+msgid "Problems with very high or major priority"
+msgstr "Problemas con prioridad muy alta o mayor"
+
+#: src/Alert.php:1552
+msgid "Incidents where time to own will be exceeded"
+msgstr "Incidentes en los que se excederá el tiempo para apropiarse"
+
+#: src/Alert.php:1556
+msgid "Requests where time to own will be exceeded"
+msgstr "Solicitudes en las que se excederá el tiempo para apropiarse"
+
+#: src/Alert.php:1622
+msgid "Incidents where time to resolve will be exceeded"
+msgstr "Incidentes en los que se excederá el tiempo para resolver"
+
+#: src/Alert.php:1626
+msgid "Requests where time to resolve will be exceeded"
+msgstr "Solicitudes en las que se excederá el tiempo para resolver"
+
+#: src/Alert.php:1692
+msgid "Incidents where time to own is exceeded"
+msgstr "Incidentes en los que se excedió el tiempo para apropiarse"
+
+#: src/Alert.php:1696
+msgid "Requests where time to own is exceeded"
+msgstr "Solicitudes en los que se excedió el tiempo para apropiarse"
+
+#: src/Alert.php:1763
+msgid "Incidents where time to resolve is exceeded"
+msgstr "Incidentes en los que se excedió el tiempo para resolver"
+
+#: src/Alert.php:1767
+msgid "Requests where time to resolve is exceeded"
+msgstr "Solicitudes en los que se excedió el tiempo para resolver"
+
+#: src/Alert.php:1810 src/Alert.php:2452
+msgid ""
+"There is at least on planned scheduled maintenance. Please log on to see "
+"more"
+msgstr ""
+"Hay al menos un mantenimiento programado planificado. Por favor inicie "
+"sesión para ver más"
+
+#: src/Alert.php:1954 src/Widget.php:762
+msgid "No scheduled maintenance"
+msgstr "Sin mantenimiento programado"
+
+#: src/Alert.php:2156 src/Widget.php:830
+msgid "No informations founded"
+msgstr "No se encontró información"
+
+#: src/Alert.php:2323 src/Alert.php:2536 src/Widget.php:693
+msgid "No problem detected"
+msgstr "No se ha detectado ningún problema"
+
+#: src/Alert.php:2568 src/Alert.php:2571 src/Alert.php:2705
+#: src/Itilalert.php:123
+msgid "Alert"
+msgid_plural "Alerts"
+msgstr[0] "Alerta"
+msgstr[1] "Alertas"
+msgstr[2] "Alertas"
+
+#: src/Alert.php:2585 src/Alert.php:2723 src/Itilalert.php:138
+msgid "No impact"
+msgstr "Sin impacto"
+
+#: src/Alert.php:2590 src/Alert.php:2728 src/Itilalert.php:143
+msgid "Alert level"
+msgstr "Nivel de alerta"
+
+#: src/Alert.php:2601 src/Alert.php:2739 src/Itilalert.php:151
+msgid "Linked with a ticket category"
+msgstr "Vinculado a una categoría de caso"
+
+#: src/Alert.php:2607
+msgid "All categories"
+msgstr "Todas las categorías"
+
+#: src/Alert.php:2644 src/Alert.php:2647 src/Itilalert.php:60
+#: src/Itilalert.php:63
+msgid "Create a new alert"
+msgstr "Crear una nueva alerta"
+
+#: src/Alert.php:2672 src/Itilalert.php:89
+msgid "Linked reminder"
+msgstr "Recordatorio vinculado"
+
+#: src/Alert.php:2786
+msgid "A network alert can impact you and will avoid creating a ticket"
+msgstr "Una alerta de red puede afectarle y evitará crear un caso"
+
+#: src/Alert.php:2824
+msgid "Problem with GLPI"
+msgstr "Problema con GLPI"
+
+#: src/Alert.php:2829
+msgid "GLPI is OK"
+msgstr "GLPI está OK"
+
+#: src/Alert.php:2834
+msgid ""
+"Alert is not properly configured or is not reachable (or exceeded the "
+"timeout)"
+msgstr ""
+"La alerta no está configurada correctamente o no se puede acceder a ella (o "
+"se ha superado el tiempo de espera)."
+
+#: src/Alert.php:2852
+msgid "Curl PHP package not installed"
+msgstr "Paquete Curl PHP no instalado"
+
+#: src/Alert.php:3142 src/Alert.php:3547
+msgid "New tickets"
+msgstr "Nuevos Casos"
+
+#: src/Alert.php:3195 src/Alert.php:3553
+msgid "Tickets late"
+msgstr "Casos tarde"
+
+#: src/Alert.php:3241 src/Alert.php:3559
+msgid "Pending tickets"
+msgstr "Casos pendientes"
+
+#: src/Alert.php:3305 src/Alert.php:3565
+msgid "Incidents in progress"
+msgstr "Incidentes en curso"
+
+#: src/Alert.php:3369 src/Alert.php:3571
+msgid "Requests in progress"
+msgstr "Solicitudes en curso"
+
+#: src/Alert.php:3417 src/Alert.php:3577
+msgid "Tickets solved"
+msgstr "Casos resueltos"
+
+#: src/Alert.php:3465
+msgid "Ticket closed"
+msgstr "Caso cerrado"
+
+#: src/Alert.php:3584
+msgid "Tickets closed"
+msgstr "Casos cerrados"
+
+#: src/Chart.php:79 src/Dashboard.php:60 src/Datatable.php:56 src/Html.php:54
+#: src/Menu.php:971 src/Module.php:64
+msgid "Dashboard"
+msgstr "Panel"
+
+#: src/Chart.php:132
+msgid "No data is given to the widget"
+msgstr "El widget no recibe ningún dato"
+
+#: src/Chart.php:150 src/Menu.php:1145 src/Widget.php:635
+msgid "No data available"
+msgstr "No hay datos disponibles"
+
+#: src/Chart.php:156 src/Datatable.php:127
+msgid "Not an array"
+msgstr "No es una matriz"
+
+#: src/Config.php:57
+msgid "Plugin setup"
+msgstr "Configuración del complemento"
+
+#: src/Config.php:189 src/Config.php:294
+msgid "Title of alerts widget"
+msgstr "Título del widget de alertas"
+
+#: src/Config.php:198 src/Config.php:300
+msgid "Title of scheduled maintenances widget"
+msgstr "Título del widget de mantenimiento programado"
+
+#: src/Config.php:207 src/Config.php:306
+msgid "Title of informations widget"
+msgstr "Título del widget de información"
+
+#: src/Config.php:242
+msgid "Enable the possibility to display Dashboard in full screen"
+msgstr "Habilitar la posibilidad de mostrar el Panel en pantalla completa"
+
+#: src/Config.php:252 src/Preference.php:142
+msgid "Replace central interface"
+msgstr "Sustituir la interfaz central"
+
+#: src/Config.php:259
+msgid "Impact colors for alerts"
+msgstr "Colores de impacto para alertas"
+
+#: src/Config.php:281
+msgid "Level of categories to show"
+msgstr "Nivel de categorías a mostrar"
+
+#: src/Config.php:313
+msgctxt "button"
+msgid "Reconstruct global backlog"
+msgstr "Reconstruir el retraso global"
+
+#: src/Config.php:318
+msgctxt "button"
+msgid "Reconstruct global indicators per week"
+msgstr "Reconstruir los indicadores globales por semana"
+
+#: src/Config.php:322
+msgid "Can take many time if you have many tickets"
+msgstr "Puede llevar mucho tiempo si tiene muchos casos"
+
+#: src/Customswidget.php:48
+msgid "Custom Widgets"
+msgstr "Widgets personalizados"
+
+#: src/Dashboard.php:132 src/Menu.php:115
+msgid "GLPI admin grid"
+msgstr "Cuadrícula de administración GLPI"
+
+#: src/Dashboard.php:133
+msgid "Inventory admin grid"
+msgstr "Cuadrícula de administración de Inventario"
+
+#: src/Dashboard.php:134
+msgid "Helpdesk supervisor grid"
+msgstr "Cuadrícula de supervisor de Asistencia"
+
+#: src/Dashboard.php:135
+msgid "Incident supervisor grid"
+msgstr "Cuadrícula de supervisor de Incidentes"
+
+#: src/Dashboard.php:136
+msgid "Request supervisor grid"
+msgstr "Cuadrícula de supervisor de Solicitudes"
+
+#: src/Dashboard.php:137
+msgid "Helpdesk technician grid"
+msgstr "Cuadrícula del Técnico de Asistencia"
+
+#: src/Datatable.php:234
+msgid "No column defined"
+msgstr "No se ha definido ninguna columna"
+
+#: src/Groupprofile.php:63
+msgid "Default dashboard group"
+msgstr "Grupo de paneles predeterminado"
+
+#: src/Groupprofile.php:73
+msgid "Use profile group"
+msgstr "Usar grupo de perfiles"
+
+#: src/Groupprofile.php:75
+msgid "Default groups"
+msgstr "Grupos predeterminados"
+
+#: src/Helper.php:1043 src/Helper.php:1435 src/Helper.php:1648
+msgid "Week"
+msgstr "Semana"
+
+#: src/Helper.php:1053 src/Helper.php:1572
+msgid "Technician"
+msgid_plural "Technicians"
+msgstr[0] "Técnico"
+msgstr[1] "Técnicos"
+msgstr[2] "Técnicos"
+
+#: src/Helper.php:1080 src/Helper.php:1086 src/Helper.php:1092
+#: src/Helper.php:1098 src/Helper.php:1660 src/Helper.php:1696
+msgid "Time display"
+msgstr "Visualización de la hora"
+
+#: src/Helper.php:1081 src/Helper.php:1682
+msgid "Last month"
+msgstr "Último mes"
+
+#: src/Helper.php:1087
+msgid "Last year"
+msgstr "Ultimo año"
+
+#: src/Helper.php:1093 src/Helper.php:1680
+msgid "Year to date"
+msgstr "Año hasta la fecha"
+
+#: src/Helper.php:1107
+#, php-format
+msgid "sliding %s-month period"
+msgstr "deslizar periodo %s-mes"
+
+#: src/Helper.php:1110 src/Helper.php:1117 src/Helper.php:1951
+#: src/Helper.php:1988
+msgid "Category"
+msgstr "Categoria"
+
+#: src/Helper.php:1254
+msgid "Child locations"
+msgstr "Ubicaciones secundarias"
+
+#: src/Helper.php:1647
+msgid "Day"
+msgstr "Día"
+
+#: src/Helper.php:1681 src/Helper.php:1742 src/Helper.php:1870
+msgid "year"
+msgstr "año"
+
+#: src/Helper.php:1743
+msgid "Start end"
+msgstr "Inicio Fin"
+
+#: src/Helper.php:1757
+msgid "Display"
+msgstr "Mostrar"
+
+#: src/Helper.php:1871
+msgid "begin and end date"
+msgstr "fecha de inicio y fin"
+
+#: src/Helper.php:1885
+msgid "Filter date"
+msgstr "Filtrar fecha"
+
+#: src/Helper.php:2027
+msgid "Tag"
+msgstr "Etiqueta"
+
+#: src/Helper.php:2377
+msgid "Not a valid SQL SELECT query"
+msgstr "No es una consulta SQL SELECT válida"
+
+#: src/Menu.php:114
+msgid "My view"
+msgstr "Mi vista"
+
+#: src/Menu.php:402
+msgid "Availables widgets"
+msgstr "Widgets disponibles"
+
+#: src/Menu.php:454
+msgid "Edit mode"
+msgstr "Modo edición"
+
+#: src/Menu.php:456
+msgid "Global"
+msgstr "Global"
+
+#: src/Menu.php:477
+msgid "Load a predefined grid"
+msgstr "Cargar una cuadrícula predefinida"
+
+#: src/Menu.php:499 src/Menu.php:501
+msgid "Load widgets"
+msgstr "Cargar widgets"
+
+#: src/Menu.php:507 src/Menu.php:509 src/Menu.php:592 src/Menu.php:594
+msgid "Save grid"
+msgstr "Guarda la cuadrícula"
+
+#: src/Menu.php:515 src/Menu.php:517
+msgid "Save default grid"
+msgstr "Guardar cuadrícula predeterminada"
+
+#: src/Menu.php:523 src/Menu.php:525
+msgid "Clear grid"
+msgstr "Borrar cuadrícula"
+
+#: src/Menu.php:531 src/Menu.php:533 src/Menu.php:617 src/Menu.php:619
+msgid "Permit drag / resize widgets"
+msgstr "Permitir arrastrar / redimensionar widgets"
+
+#: src/Menu.php:539 src/Menu.php:541 src/Menu.php:599 src/Menu.php:601
+msgid "Block drag / resize widgets"
+msgstr "Bloquear arrastrar / redimensionar widgets"
+
+#: src/Menu.php:551 src/Menu.php:553 src/Menu.php:638 src/Menu.php:640
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+#: src/Menu.php:558 src/Menu.php:560
+msgid "Close edit mode"
+msgstr "Cerrar el modo de edición"
+
+#: src/Menu.php:572 src/Menu.php:1135
+msgid "Success"
+msgstr "Éxito"
+
+#: src/Menu.php:573
+msgid "The widget was added to dashboard. Save the dashboard."
+msgstr "El widget se ha añadido al panel. Guarde el panel."
+
+#: src/Menu.php:580
+msgid "Error"
+msgstr "Error"
+
+#: src/Menu.php:581
+msgid "Please reload your page."
+msgstr "Por favor, vuelva a cargar su página."
+
+#: src/Menu.php:608 src/Menu.php:610
+msgid "Switch to edit mode"
+msgstr "Cambiar al modo de edición"
+
+#: src/Menu.php:626 src/Menu.php:628
+msgid "Custom and save default grid"
+msgstr "Personalizar y guardar la cuadrícula predeterminada"
+
+#: src/Menu.php:928
+msgid "No data available in table"
+msgstr "No hay datos disponibles en la tabla"
+
+#: src/Menu.php:929
+msgid "Showing _START_ to _END_ of _TOTAL_ entries"
+msgstr "Mostrando entradas con la etiqueta _START_ a _END_ de _TOTAL_"
+
+#: src/Menu.php:930
+msgid "Showing 0 to 0 of 0 entries"
+msgstr "Mostrando 0 a 0 de 0 entradas"
+
+#: src/Menu.php:931
+msgid "(filtered from _MAX_ total entries)"
+msgstr "(filtrado de _MAX_ entradas totales)"
+
+#: src/Menu.php:938
+msgid "No matching records found"
+msgstr "No se encontraron registros coincidentes"
+
+#: src/Menu.php:946
+msgid ": activate to sort column ascending"
+msgstr ": activar para ordenar la columna de forma ascendente"
+
+#: src/Menu.php:947
+msgid ": activate to sort column descending"
+msgstr ": activar para ordenar la columna de forma descendente"
+
+#: src/Menu.php:953
+msgid "1 row selected"
+msgstr "1 fila seleccionada"
+
+#: src/Menu.php:957 src/Menu.php:970
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/Menu.php:958
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: src/Menu.php:959
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: src/Menu.php:960
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: src/Menu.php:962
+msgid "Column visibility"
+msgstr "Visibilidad de la columna"
+
+#: src/Menu.php:964
+#, php-format
+msgid "Show %d elements"
+msgstr "Mostrar %d  elementos"
+
+#: src/Menu.php:965 src/Widget.php:473
+msgid "Show all"
+msgstr "Ver todo"
+
+#: src/Menu.php:972
+msgid "Dashboard saved"
+msgstr "Panel guardado"
+
+#: src/Menu.php:973
+msgid "Dashboard not saved"
+msgstr "Panel no guardado"
+
+#: src/Menu.php:974
+msgid "Data received for"
+msgstr "Datos recibidos para"
+
+#: src/Menu.php:975
+msgid "No data received for"
+msgstr "No se han recibido datos para"
+
+#: src/Menu.php:976
+msgid "Updating all widgets"
+msgstr "Actualizar todos los widgets"
+
+#: src/Menu.php:977
+msgid "Widget added on Dashboard"
+msgstr "Widget añadido en el panel"
+
+#: src/Menu.php:1109
+msgid "Warning"
+msgstr "Advertencia"
+
+#: src/Menu.php:1110
+msgid "No widgets founded, please add widgets"
+msgstr "No se encontraron widgets, por favor agregue widgets"
+
+#: src/Menu.php:1136
+msgid "Save grid to see widget"
+msgstr "Guardar cuadrícula para ver el widget"
+
+#: src/Menu.php:1144
+msgid "Delete widget"
+msgstr "Eliminar widget"
+
+#: src/Menu.php:1146
+msgid "Refresh widget"
+msgstr "Actualizar widget"
+
+#: src/Menu.php:1501
+msgid "Export to PDF"
+msgstr "Exportar a PDF"
+
+#: src/Module.php:176 src/Module.php:373
+msgid "notice"
+msgstr "aviso"
+
+#: src/Module.php:177 src/Module.php:381
+msgid "warning"
+msgstr "advertencia"
+
+#: src/Module.php:178 src/Module.php:389
+msgid "error"
+msgstr "error"
+
+#: src/Preference.php:125
+msgid "Automatic refreshing of the widgets that can be refreshed"
+msgstr "Actualización automática de los widgets que se pueden actualizar"
+
+#: src/Preference.php:131
+msgid "Refresh every "
+msgstr "Actualizar cada "
+
+#: src/Preference.php:138
+msgid "minute(s)"
+msgstr "minuto(s)"
+
+#: src/Preference.php:150
+msgid "My prefered groups for widget"
+msgstr "Mis grupos preferidos para widget"
+
+#: src/Preference.php:184
+msgid "My requester prefered groups for widget"
+msgstr "Mis grupos solicitantes preferidos para el widget"
+
+#: src/Preference.php:217
+msgid "My prefered entity for widget"
+msgstr "Mi entidad preferida para el widget"
+
+#: src/Preference.php:227
+msgid "My favorite category for widgets"
+msgstr "Mi categoría favorita para widgets"
+
+#: src/Preference.php:245
+msgid "My prefered type for widget"
+msgstr "Mi tipo preferido para widget"
+
+#: src/Preference.php:252
+msgid "Palette color"
+msgstr "Color de paleta"
+
+#: src/Preferenceuserblacklist.php:62
+msgid "From which plugins you want to display the widgets?"
+msgstr "¿Desde qué complemento quiere mostrar los widgets?"
+
+#: src/Profile.php:54
+msgid "Rights management"
+msgstr "Gestión de derechos"
+
+#: src/Profile.php:173
+msgid "Full"
+msgstr "Completo"
+
+#: src/Profile.php:173
+msgid "Custom"
+msgstr "Personalizar"
+
+#: src/Profile.php:175
+msgid "Dashboard Access"
+msgstr "Acceso al Panel"
+
+#: src/Profile.php:187
+msgid "Configuration Access"
+msgstr "Acceso a la configuración"
+
+#: src/Profile.php:195 src/Profile.php:298
+msgid "See edit mode"
+msgstr "Ver modo de edición"
+
+#: src/Profile.php:206 src/Profile.php:286
+msgid "Setup stock widget"
+msgstr "Configurar widget de stock"
+
+#: src/Profile.php:290
+msgid "See the dashboard"
+msgstr "Ver el panel"
+
+#: src/Profile.php:294
+msgid "See the configuration"
+msgstr "Ver la configuración"
+
+#: src/Profileauthorizedwidget.php:88
+msgid "Authorized widgets"
+msgstr "Widgets autorizados"
+
+#: src/Profileauthorizedwidget.php:100
+msgid "Authorize/Unauthorize all"
+msgstr "Autorizar/Desautorizar todo"
+
+#: src/Servicecatalog.php:84 src/Servicecatalog.php:91
+msgid "Dashboard access"
+msgstr "Acceso al panel"
+
+#: src/Stockwidget.php:48
+msgid "Stock widget"
+msgid_plural "Stock widgets"
+msgstr[0] "Widgets de stock"
+msgstr[1] "Widgets de stock"
+msgstr[2] "Widgets de stock"
+
+#: src/Stockwidget.php:60
+msgid "Cannot create alert without a type"
+msgstr "No se puede crear una alerta sin tipo"
+
+#: src/Userwidget.php:69
+msgid "user_widget management"
+msgstr "Gestión user_widget"
+
+#: src/Widget.php:66
+msgid "Widget management"
+msgstr "Gestión de widgets"
+
+#: src/Widget.php:105
+msgid "Indicators"
+msgstr "Indicadores"
+
+#: src/Widget.php:107
+msgid "Tables"
+msgstr "Tablas"
+
+#: src/Widget.php:109
+msgid "Pie charts"
+msgstr "Gráficos circulares"
+
+#: src/Widget.php:111
+msgid "Bar charts"
+msgstr "Gráficos de barras"
+
+#: src/Widget.php:113
+msgid "Line charts"
+msgstr "Gráficos lineales"
+
+#: src/Widget.php:115
+msgid "Map"
+msgstr "Mapa"
+
+#: src/Widget.php:295
+msgid "This widget doesn't exist anymore"
+msgstr "Este widget ya no existe"
+
+#: src/Widget.php:469
+msgid "5 rows"
+msgstr "5 filas"
+
+#: src/Widget.php:470
+msgid "10 rows"
+msgstr "10 filas"
+
+#: src/Widget.php:471
+msgid "25 rows"
+msgstr "25 filas"
+
+#: src/Widget.php:472
+msgid "50 rows"
+msgstr "50 filas"
+
+#: src/Widget.php:969
+msgid "No equipments founded"
+msgstr "No se encontraron equipos"
+
+#: src/Widgetlist.php:430
+msgid "No widgets available"
+msgstr "No hay widgets disponibles"
+
+#: src/Widgetlist.php:549
+msgid "Find a widget"
+msgstr "Buscar un widget"

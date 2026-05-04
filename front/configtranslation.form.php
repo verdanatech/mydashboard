@@ -25,9 +25,11 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use GlpiPlugin\Mydashboard\ConfigTranslation;
 
-$translation = new PluginMydashboardConfigTranslation();
+Session::checkRight("plugin_mydashboard_config", UPDATE);
+
+$translation = new ConfigTranslation();
 if (isset($_POST['add'])) {
    $translation->add($_POST);
 } else if (isset($_POST['update'])) {

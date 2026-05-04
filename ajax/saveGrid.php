@@ -24,22 +24,23 @@
  --------------------------------------------------------------------------
  */
 
-include("../../../inc/includes.php");
+use GlpiPlugin\Mydashboard\Dashboard;
+use GlpiPlugin\Mydashboard\Widget;
 
-Session::checkLoginUser();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
 $data      = stripslashes($_POST['data']);
-$dashboard = new PluginMydashboardDashboard();
+$dashboard = new Dashboard();
 
 $profile = $_POST['profiles_id'];
 $options = ["users_id" => Session::getLoginUserID(), "profiles_id" => $profile];
-$id      = PluginMydashboardDashboard::checkIfPreferenceExists($options);
+$id      = Dashboard::checkIfPreferenceExists($options);
 
 if (isset($_POST['users_id'])
     && $_POST['users_id'] == 0) {
    $options              = ["users_id" => 0,
                             "profiles_id" => $profile];
-   $id                   = PluginMydashboardDashboard::checkIfPreferenceExists($options);
+   $id                   = Dashboard::checkIfPreferenceExists($options);
    $input['profiles_id'] = $profile;
    if (Session::haveRightsOr("plugin_mydashboard_config", [CREATE, UPDATE])) {
       if ($id) {
@@ -64,34 +65,34 @@ if (isset($_POST['users_id'])
       $dashboard->add($input);
    }
 }
-//Save in CACHE
-$widgets      = PluginMydashboardWidget::getWidgetList();
-$widgetclasse = new PluginMydashboardWidget();
 
-if (isset($data)) {
-   $widgetdata = json_decode($data, true);
-   if (isset($widgetdata)
-       && is_array($widgetdata)
-       && count($widgetdata) > 0) {
-      $datajson = [];
-      foreach ($widgetdata as $k => $v) {
-         if (isset($v["id"])) {
-            $datajson[$v["id"]] = PluginMydashboardWidget::getWidget($v["id"], $widgets, []);
-
-            //         if (isset($_SESSION["glpi_plugin_mydashboard_widgets"])) {
-            //            foreach ($_SESSION["glpi_plugin_mydashboard_widgets"] as $w => $r) {
-            //               if (isset($widgets[$v["id"]]["id"])
-            //                   && $widgets[$v["id"]]["id"] == $w) {
-            //                  $optjson[$v["id"]]["enableRefresh"] = $r;
-            //               }
-            //            }
-            //         }
-         }
-      }
-      //      $ckey = 'md_cache_' . md5($widgetclasse->getTable()).Session::getLoginUserID();
-      //      $GLPI_CACHE->delete($ckey);
-      //      $GLPI_CACHE->set($ckey, $datajson);
-   }
-}
+//$widgets      = Widget::getWidgetList();
+//$widgetclasse = new Widget();
+//
+//if (isset($data)) {
+//   $widgetdata = json_decode($data, true);
+//   if (isset($widgetdata)
+//       && is_array($widgetdata)
+//       && count($widgetdata) > 0) {
+//      $datajson = [];
+//      foreach ($widgetdata as $k => $v) {
+//         if (isset($v["id"])) {
+//            $datajson[$v["id"]] = Widget::getWidget($v["id"], $widgets, []);
+//
+//            //         if (isset($_SESSION["glpi_plugin_mydashboard_widgets"])) {
+//            //            foreach ($_SESSION["glpi_plugin_mydashboard_widgets"] as $w => $r) {
+//            //               if (isset($widgets[$v["id"]]["id"])
+//            //                   && $widgets[$v["id"]]["id"] == $w) {
+//            //                  $optjson[$v["id"]]["enableRefresh"] = $r;
+//            //               }
+//            //            }
+//            //         }
+//         }
+//      }
+//      //      $ckey = 'md_cache_' . md5($widgetclasse->getTable()).Session::getLoginUserID();
+//      //      $GLPI_CACHE->delete($ckey);
+//      //      $GLPI_CACHE->set($ckey, $datajson);
+//   }
+//}
 
 echo Session::getNewCSRFToken();

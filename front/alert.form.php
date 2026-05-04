@@ -24,9 +24,11 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use GlpiPlugin\Mydashboard\Alert;
 
-$alert = new PluginMydashboardAlert();
+Session::checkRight("plugin_mydashboard", UPDATE);
+
+$alert = new Alert();
 
 if (isset($_POST['update'])) {
    if (isset($_POST['id'])) {

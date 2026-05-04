@@ -24,28 +24,38 @@
  --------------------------------------------------------------------------
  */
 
-include("../../../inc/includes.php");
+use GlpiPlugin\Mydashboard\Widget;
 
-Session::checkLoginUser();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
-$widgets = PluginMydashboardWidget::getWidgetList();
+
+//charger uniquement les graph chargés plutot ?
+$widgets = Widget::getCompleteWidgetList();
+$wid = new Widget();
 
 if (isset($_POST['gsid']) && isset($_POST['id'])) {
-   $gsid = $_POST['gsid'];
-   $opt  = [];
-   if (isset($_POST['params']) && is_array($_POST['params'])) {
-      $opt = $_POST['params'];
-   }
-   $widget = PluginMydashboardWidget::getWidget($gsid, $widgets, $opt);
-   echo $widget;
-} else {
-   $gsid    = $_POST['gsid'];
-   $data = [];
-   if (isset($widgets[$gsid])) {
-      $opt    = [];
-      $widget = PluginMydashboardWidget::getWidget($gsid, $widgets, $opt);
-      $data = ["id" => $widgets[$gsid]["id"], "widget" => $widget];
-   }
+    $gsid = $_POST['gsid'];
+    $opt  = [];
+    if (isset($_POST['params']) && is_array($_POST['params'])) {
+        $opt = $_POST['params'];
+    }
+    $wid->getFromDB($gsid);
+    $class = $wid->fields['class'];
+    $id_class = $wid->fields['name'];
 
-   echo json_encode($data);
+    $widget = Widget::loadWidget($class, $id_class, "bt-col-md-11", $opt);
+    echo $widget;
+} else {
+    $gsid    = $_POST['gsid'];
+    $data = [];
+    if (isset($widgets[$gsid])) {
+        $opt    = [];
+        $wid->getFromDB($gsid);
+        $class = $wid->fields['class'];
+        $id_class = $wid->fields['name'];
+
+        $widget = Widget::loadWidget($class, $id_class, "bt-col-md-11", $opt);
+        $data = ["id" => Widget::removeBackslashes($widgets[$gsid]["id"]), "widget" => $widget];
+    }
+    echo json_encode($data);
 }

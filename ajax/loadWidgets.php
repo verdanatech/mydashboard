@@ -24,14 +24,13 @@
  --------------------------------------------------------------------------
  */
 
-include("../../../inc/includes.php");
+use GlpiPlugin\Mydashboard\Widget;
 
-Session::checkLoginUser();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
+
 ini_set("memory_limit", "-1");
-if (!isset($_SESSION["glpi_plugin_mydashboard_allwidgets"])
-    || count($_SESSION["glpi_plugin_mydashboard_allwidgets"]) < 1) {
-   $widgets = PluginMydashboardWidget::getWidgetList(true);
-   foreach ($widgets as $k => $val) {
-      $_SESSION["glpi_plugin_mydashboard_allwidgets"][$k] = PluginMydashboardWidget::getWidget($k, $widgets, []);
-   }
+
+$widgets = Widget::getCompleteWidgetList(true);
+foreach ($widgets as $k => $val) {
+    $_SESSION["glpi_plugin_mydashboard_allwidgets"][$k] = Widget::getWidget($k, $widgets, []);
 }

@@ -24,9 +24,11 @@
  --------------------------------------------------------------------------
  */
 
-include('../../../inc/includes.php');
+use Glpi\Exception\Http\AccessDeniedHttpException;
 
 global $CFG_GLPI;
+
+Session::checkLoginUser();
 
 if (Plugin::isPluginActive("mydashboard")) {
    if (Session::haveRight("plugin_mydashboard_config", UPDATE)) {
@@ -34,12 +36,12 @@ if (Plugin::isPluginActive("mydashboard")) {
       Html::redirect(PLUGIN_MYDASHBOARD_WEBDIR. "/front/config.form.php");
 
    } else {
-      Html::displayRightError();
+       throw new AccessDeniedHttpException();
    }
 
 } else {
-   Html::header(__('Setup'), '', "config", "plugins");
-   echo "<div class='alert alert-important alert-warning d-flex'>";
+   Html::header(__('Setup'), '', "config", "plugin");
+   echo "<div class='alert  alert-warning d-flex'>";
    echo "<b>" . __('Please activate the plugin', 'mydashboard') . "</b></div>";
    Html::footer();
 

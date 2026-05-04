@@ -24,25 +24,23 @@
  --------------------------------------------------------------------------
  */
 
+use GlpiPlugin\Mydashboard\Criterias\Month;
+
 if (strpos($_SERVER['PHP_SELF'], "dropdownMonth.php")) {
-   include("../../../inc/includes.php");
    header("Content-Type: text/html; charset=UTF-8");
    Html::header_nocache();
 }
 
-Session::checkCentralAccess();
+Session::checkRightsOr("plugin_mydashboard", [READ, CREATE + UPDATE]);
 
 // Make a select box
 if (isset($_POST["value"])) {
   if($_POST['value']== "MONTH"){
      $form = "";
      $form .= "</br></br>";
-//     $form .= "<span class='md-widgetcrit'>";
      $form .= __('Month', 'mydashboard');
      $form .= "&nbsp;";
-     $form .= PluginMydashboardHelper::monthDropdown("month_year", (isset($opt['month_year']) ? $opt['month_year'] : 0));
-//     $form .= "</span>";
-
+     $form .= Month::monthDropdown("month_year", (isset($opt['month_year']) ? $opt['month_year'] : 0));
 
      echo  $form;
   }
